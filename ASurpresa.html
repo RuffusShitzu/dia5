@@ -1,0 +1,282 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3_Meses</title>
+  <meta name="description" content="Página inicial com tema de amor LGBTQIA+, pronta para você preencher." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #16161a;
+      --text: #eaeaea;
+      --muted: #b5b5b5;
+      --ring: #ffffff30;
+      --radius: 18px;
+      /* Cores do arco-íris (podem ser ajustadas) */
+      --r: #ff2e2e;
+      --o: #ff7a00;
+      --y: #ffd300;
+      --g: #3bd16f;
+      --b: #3b82f6;
+      --i: #7c3aed;
+      --v: #ef3a9a;
+    }
+
+    /* Respeita pessoas com redução de movimento */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 50% -10%, #222, var(--bg));
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      width: min(1024px, 92%);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(180%) blur(6px);
+      background: color-mix(in oklab, var(--surface), transparent 35%);
+      border-bottom: 1px solid var(--ring);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 999px;
+      background: conic-gradient(from 0deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r));
+      box-shadow: 0 0 0 2px #0008 inset, 0 1px 10px #0008;
+    }
+    .brand .name { font-size: 1.05rem; }
+
+    .cta {
+      appearance: none; border: 0; cursor: pointer;
+      padding: .7rem 1rem; border-radius: calc(var(--radius) - 6px);
+      background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+      color: #111; font-weight: 700;
+      box-shadow: 0 10px 20px #0005;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      margin: 1.2rem 0 1.6rem;
+      background: linear-gradient(135deg, #1b1b22, #0f0f12 60%);
+      border: 1px solid var(--ring);
+      padding: clamp(1.2rem, 3.5vw, 2.2rem);
+      isolation: isolate;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      line-height: 1.15;
+      margin: 0 0 .6rem;
+    }
+    .hero p { margin: 0 0 1rem; color: var(--muted); max-width: 65ch; }
+
+    .rainbow-text {
+      background: linear-gradient(90deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 8px #0006);
+    }
+
+    /* Corações flutuantes */
+    .floating-hearts { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+    .floating-hearts span {
+      position: absolute; width: 24px; height: 24px; opacity: .35;
+      animation: floatUp 12s linear infinite;
+      background: currentColor;
+      mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23fff"><path d="M12 21s-6.716-4.641-9.142-7.068C.696 11.77.696 8.73 2.122 7.304 3.548 5.878 6.587 5.878 8.013 7.304 9.439 8.73 9.439 11.77 12 14.332 14.561 11.77 14.561 8.73 15.987 7.304c1.426-1.426 4.465-1.426 5.891 0 1.426 1.426 1.426 4.465 0 5.891C18.716 16.359 12 21 12 21z"/></svg>') center / contain no-repeat;
+    }
+    .floating-hearts span:nth-child(1){ left: 10%; bottom: -10%; color: var(--r); animation-duration: 11s; }
+    .floating-hearts span:nth-child(2){ left: 30%; bottom: -15%; color: var(--o); animation-duration: 13s; animation-delay: 2s; }
+    .floating-hearts span:nth-child(3){ left: 50%; bottom: -12%; color: var(--y); animation-duration: 10s; animation-delay: 1s; }
+    .floating-hearts span:nth-child(4){ left: 70%; bottom: -18%; color: var(--g); animation-duration: 14s; animation-delay: 3s; }
+    .floating-hearts span:nth-child(5){ left: 85%; bottom: -20%; color: var(--b); animation-duration: 12s; animation-delay: 4s; }
+    .floating-hearts span:nth-child(6){ left: 20%; bottom: -22%; color: var(--i); animation-duration: 15s; animation-delay: 2.5s; }
+    .floating-hearts span:nth-child(7){ left: 60%; bottom: -25%; color: var(--v); animation-duration: 16s; animation-delay: .5s; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0) scale(1); }
+      50%  { transform: translateY(-40vh) translateX(-8px) scale(1.15); }
+      100% { transform: translateY(-80vh) translateX(10px) scale(1.05); opacity: 0; }
+    }
+
+    /* Seção de conteúdo (você preenche depois) */
+    section { margin: 2rem 0; }
+    .card {
+      background: color-mix(in oklab, var(--surface), transparent 10%);
+      border: 1px solid var(--ring);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 10px 30px #0005;
+    }
+
+    /* Molduras para suas imagens */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: .9rem;
+    }
+    @media (min-width: 560px) {
+      .gallery { gap: 1rem; }
+    }
+
+    .frame {
+      grid-column: span 12;
+      background:
+        linear-gradient(#0000, #0000) padding-box,
+        conic-gradient(from 0deg, var(--r), var(--o), var(--y), var(--g), var(--b), var(--i), var(--v), var(--r)) border-box;
+      border: 3px solid transparent;
+      border-radius: calc(var(--radius) + 6px);
+      overflow: hidden;
+      box-shadow: 0 8px 24px #0007;
+    }
+    @media (min-width: 560px) { .frame { grid-column: span 6; } }
+    @media (min-width: 900px) { .frame { grid-column: span 4; } }
+
+    .frame figure { margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 100%; background: #0d0d11; }
+    .frame .media {
+      aspect-ratio: 4 / 5; /* ajuste como quiser */
+      width: 100%; height: auto; object-fit: cover; object-position: center;
+      display: block;
+      filter: saturate(1.05);
+    }
+    .frame figcaption {
+      padding: .7rem .9rem; font-size: .92rem; color: var(--muted);
+      background: color-mix(in oklab, #111, var(--surface) 60%);
+      border-top: 1px solid var(--ring);
+    }
+
+    /* Chips/etiquetas temáticas (opcional) */
+    .tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .82rem; padding: .35rem .6rem; border-radius: 999px;
+      background: #ffffff10; border: 1px solid var(--ring);
+    }
+    .dot { width: .6rem; height: .6rem; border-radius: 999px; background: var(--v); }
+
+    footer {
+      margin: 3rem 0 2rem; color: var(--muted); font-size: .9rem;
+      display: grid; gap: .6rem; justify-items: center; text-align: center;
+    }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Cabeçalho">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="name">3 Meses!</span> <!-- TODO: troque pelo nome do seu projeto -->
+      </div>
+      <button class="cta">hehehe</button> <!-- TODO: troque por seu botão/ação -->
+    </div>
+  </header>
+
+  <main class="container" id="conteudo-principal">
+    <section class="hero" aria-label="Destaque">
+      <div class="floating-hearts" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1>
+        Algo que nunca nós erramos<span class="rainbow-text"> foi nos amar</span>
+      </h1>
+      <p>
+        <!-- TODO: Escreva seu texto de abertura aqui. -->
+        João, obrigado por fazer esses 3 meses um dos mais felizes que já tive. Já digo que dedico esse pequeno site a você.. Olha, não é muito
+        , mas eu realmente queria fazer algo diferente pra você!
+      </p>
+      <div class="chips" aria-label="Etiquetas" style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem;">
+        
+      </div>
+    </section>
+
+    <section aria-label="Sobre" class="card">
+      <!-- TODO: Substitua por conteúdo real -->
+      <h2 style="margin-top:0">Lembranças</h2>
+      <p>Ei, queria te compartilhar 3 momentos que eu adorei passar com você. Não que 
+        eu tenha realmente um tempo favorito com você, já que pra mim todos os momentos são pereitos... MAS VOCÊ ENTENDEU!
+      </p>
+    </section>
+
+    <section aria-label="Galeria de imagens" style="margin-top:1.6rem;">
+      <h2 style="margin:0 0 .8rem;">Galeria</h2>
+      <div class="gallery">
+        <!--
+          COMO USAR AS MOLDURAS:
+          1) Troque o src pelo caminho da sua imagem.
+          2) Ajuste a proporção com CSS (aspect-ratio) se quiser.
+          3) Edite a legenda ou remova o <figcaption>.
+        -->
+
+        <div class="frame">
+          <figure>
+            <img class="media" src=img/imagem1.png alt="Descrição curta da imagem 1" />
+            <figcaption>Essa é uma das nossas primeiras mensagens kssk</figcaption>
+          </figure>
+        </div>
+
+        <div class="frame">
+          <figure>
+            <img class="media" src=img/imagem2.png alt="Descrição curta da imagem 2" />
+            <figcaption>Lembra de quando eu disse finalmente 'sim' pra nossa relação??:3 </figcaption>
+          </figure>
+        </div>
+
+        <div class="frame">
+          <figure>
+            <img class="media" src=img/imagem3.png alt="Descrição curta da imagem 3" />
+            <figcaption>Sabia que tive muitas diversoes com você aqui? gosto de cada um desses momentos</figcaption>
+          </figure>
+        </div>
+
+        <!-- Duplique o bloco .frame acima para mais imagens -->
+      </div>
+    </section>
+
+   
+  </main>
+
+  <footer class="container">
+    <div>&copy; <span id="ano"></span> Todos os direitos reservados ao meu amorzinho! - 05/09/2025</div>
+    <div>
+      Amor, isso aqui não é muita coisa. Foi o primeiro site que faço, e tive dificuldade em muita coisa. 
+      Sei que realmente não é muito, mas dedico de coração isso tudo a você. EU TE AMO, JOÃO EMANUEL!:3
+      Espero um dia poder te dar muitas coisas melhores.
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
